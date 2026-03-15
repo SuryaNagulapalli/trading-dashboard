@@ -1,0 +1,224 @@
+/* src/components/TradeForm/TradeForm.css */
+
+.trade-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== P&L TOGGLE ===== */
+.pnl-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--bg-primary);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.pnl-btn {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  color: var(--text-muted);
+  background: transparent;
+  letter-spacing: 0.02em;
+}
+
+.pnl-btn.profit.active {
+  background: var(--profit-light);
+  color: var(--profit-color);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.pnl-btn.loss.active {
+  background: var(--loss-light);
+  color: var(--loss-color);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+}
+
+.pnl-btn:hover:not(.active) {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+/* ===== AMOUNT FIELD ===== */
+.amount-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.amount-prefix {
+  position: absolute;
+  left: 16px;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.amount-input {
+  width: 100%;
+  padding: 18px 16px 18px 44px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  background: var(--bg-input);
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: var(--transition);
+  text-align: right;
+}
+
+.amount-input::placeholder {
+  color: var(--text-muted);
+  font-size: 2rem;
+}
+
+.amount-input:focus {
+  outline: none;
+}
+
+.amount-input.profit:focus {
+  border-color: var(--profit-color);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+  color: var(--profit-color);
+}
+
+.amount-input.loss:focus {
+  border-color: var(--loss-color);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.08);
+  color: var(--loss-color);
+}
+
+.amount-input.error {
+  border-color: var(--loss-color);
+}
+
+.error-input {
+  border-color: var(--loss-color) !important;
+}
+
+/* ===== ROWS ===== */
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ===== ERRORS ===== */
+.field-error {
+  font-size: 0.78rem;
+  color: var(--loss-color);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: -8px;
+  font-weight: 500;
+}
+
+/* ===== ADVANCED ===== */
+.advanced-toggle {
+  background: none;
+  border: 1px dashed var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.advanced-toggle:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.advanced-fields {
+  animation: fadeInUp 0.3s ease;
+}
+
+/* ===== SUBMIT ===== */
+.submit-btn {
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: var(--transition);
+  letter-spacing: 0.02em;
+  margin-top: 4px;
+}
+
+.submit-profit {
+  background: var(--gradient-green);
+  color: white;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.submit-profit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(16, 185, 129, 0.45);
+}
+
+.submit-loss {
+  background: var(--gradient-red);
+  color: white;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.25);
+}
+
+.submit-loss:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(239, 68, 68, 0.35);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  .form-row-2 { grid-template-columns: 1fr; }
+  .amount-input { font-size: 1.5rem; }
+  .amount-input::placeholder { font-size: 1.5rem; }
+}

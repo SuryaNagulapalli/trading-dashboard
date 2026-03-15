@@ -1,0 +1,531 @@
+/* src/components/CalendarView/CalendarView.css */
+
+.calendar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== NAV ===== */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.cal-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  font-size: 0.8rem;
+}
+
+.cal-nav-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.cal-month-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cal-month {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.cal-year {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ===== MONTH SUMMARY ===== */
+.month-summary-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  justify-content: space-around;
+}
+
+.ms-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ms-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.ms-value {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ms-item.profit .ms-value { color: var(--profit-color); }
+.ms-item.loss .ms-value { color: var(--loss-color); }
+
+.ms-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border-color);
+}
+
+/* ===== WEEKDAYS ===== */
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.weekday-label {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 0;
+}
+
+/* ===== CALENDAR GRID ===== */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transition: var(--transition);
+  position: relative;
+  border: 1px solid transparent;
+  background: var(--bg-primary);
+  min-height: 44px;
+}
+
+.calendar-day.has-trades {
+  cursor: pointer;
+}
+
+.calendar-day.has-trades:hover {
+  transform: scale(1.08);
+  z-index: 2;
+  box-shadow: var(--shadow-md);
+}
+
+.calendar-day.empty {
+  background: transparent;
+  border: none;
+}
+
+.day-number {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.day-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-top: 3px;
+  opacity: 0.7;
+}
+
+/* Today */
+.calendar-day.today {
+  border: 2px solid var(--accent-blue);
+}
+
+.calendar-day.today .day-number {
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+
+/* Selected */
+.calendar-day.selected {
+  box-shadow: 0 0 0 2px var(--text-primary);
+}
+
+/* ===== STATUS COLORS ===== */
+.calendar-day.none { background: var(--bg-primary); }
+
+/* PROFIT */
+.calendar-day.profit.intensity-1 {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.15);
+  color: var(--profit-color);
+}
+.calendar-day.profit.intensity-2 {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--profit-color);
+}
+.calendar-day.profit.intensity-3 {
+  background: rgba(16, 185, 129, 0.4);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #065f46;
+}
+.calendar-day.profit.intensity-4 {
+  background: rgba(16, 185, 129, 0.65);
+  border-color: rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+  color: #022c22;
+}
+
+.calendar-day.profit .day-number { color: inherit; }
+
+/* LOSS */
+.calendar-day.loss.intensity-1 {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.15);
+  color: var(--loss-color);
+}
+.calendar-day.loss.intensity-2 {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--loss-color);
+}
+.calendar-day.loss.intensity-3 {
+  background: rgba(239, 68, 68, 0.38);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #7f1d1d;
+}
+.calendar-day.loss.intensity-4 {
+  background: rgba(239, 68, 68, 0.6);
+  border-color: rgba(239, 68, 68, 0.65);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
+  color: #450a0a;
+}
+
+.calendar-day.loss .day-number { color: inherit; }
+
+/* NEUTRAL */
+.calendar-day.neutral {
+  background: rgba(100, 116, 139, 0.15);
+  border-color: rgba(100, 116, 139, 0.2);
+}
+
+/* HOLIDAY */
+.calendar-day.holiday {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.25);
+  cursor: pointer;
+}
+
+.calendar-day.holiday .day-number { color: #f59e0b; }
+
+.holiday-flag {
+  font-size: 0.6rem;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+/* WEEKEND */
+.calendar-day.weekend {
+  background: rgba(100, 116, 139, 0.06);
+  border-color: rgba(100, 116, 139, 0.1);
+  cursor: pointer;
+}
+
+.calendar-day.weekend .day-number { color: #475569; }
+
+.weekend-bar {
+  width: 14px;
+  height: 2px;
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 2px;
+  margin-top: 3px;
+}
+
+/* Legend new items */
+.legend-dot.holiday-legend {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.legend-dot.weekend-legend {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.25);
+}
+
+/* ===== LEGEND ===== */
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.legend-dot.none {
+  background: var(--bg-primary);
+  border-color: var(--border-color);
+}
+
+.legend-dot.profit.intensity-1 { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.2); }
+.legend-dot.profit.intensity-2 { background: rgba(16, 185, 129, 0.3); border-color: rgba(16, 185, 129, 0.4); }
+.legend-dot.profit.intensity-3 { background: rgba(16, 185, 129, 0.5); border-color: rgba(16, 185, 129, 0.6); }
+.legend-dot.profit.intensity-4 { background: rgba(16, 185, 129, 0.7); border-color: rgba(16, 185, 129, 0.8); }
+
+.legend-dot.loss.intensity-1 { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.2); }
+.legend-dot.loss.intensity-2 { background: rgba(239, 68, 68, 0.35); border-color: rgba(239, 68, 68, 0.45); }
+
+/* ===== DAY DETAIL ===== */
+.day-detail {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeInUp 0.3s ease;
+}
+
+.day-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.day-detail-date {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.day-detail-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.day-detail-net {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.day-detail-net span {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.day-detail-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: var(--transition);
+}
+
+.day-detail-close:hover {
+  background: var(--loss-light);
+  color: var(--loss-color);
+}
+
+.day-detail-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.day-stat {
+  padding: 10px 14px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.day-stat.profit {
+  background: var(--profit-light);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: var(--profit-color);
+}
+
+.day-stat.loss {
+  background: var(--loss-light);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: var(--loss-color);
+}
+
+.day-stat span:last-child {
+  font-family: var(--font-mono);
+}
+
+/* ===== TRADE ITEMS IN DETAIL ===== */
+.day-trade-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-color);
+  gap: 12px;
+}
+
+.day-trade-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.day-trade-type {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.day-trade-type.profit {
+  background: var(--profit-light);
+  color: var(--profit-color);
+}
+
+.day-trade-type.loss {
+  background: var(--loss-light);
+  color: var(--loss-color);
+}
+
+.day-trade-symbol {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.day-trade-notes {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.day-trade-amount {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.day-trade-amount.profit { color: var(--profit-color); }
+.day-trade-amount.loss { color: var(--loss-color); }
+
+/* ===== HOLIDAY INFO BOX ===== */
+.holiday-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 10px;
+}
+
+.holiday-info-box i {
+  font-size: 1.2rem;
+  color: #f59e0b;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.holiday-info-box p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.holiday-name-big {
+  font-family: var(--font-display);
+  font-size: 1rem !important;
+  font-weight: 800;
+  color: #f59e0b !important;
+  margin-top: 4px;
+}
+
+.holiday-info-box.weekend {
+  background: rgba(100, 116, 139, 0.08);
+  border-color: rgba(100, 116, 139, 0.2);
+}
+
+.holiday-info-box.weekend i { color: #64748b; }
+.holiday-info-box.weekend .holiday-name-big { color: #64748b !important; }
+
+/* Holiday stat in summary bar */
+.ms-item.holiday-stat .ms-value { color: #f59e0b; }
+
+@media (max-width: 600px) {
+  .calendar-day { min-height: 36px; border-radius: 6px; }
+  .day-number { font-size: 0.68rem; }
+  .calendar-grid { gap: 3px; }
+}

@@ -1,0 +1,355 @@
+/* src/pages/IPOPage/IPOPage.css */
+
+.ipo-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== STATS GRID ===== */
+.ipo-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+
+.ipo-stat-card {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: var(--transition-slow);
+  cursor: default;
+}
+
+.ipo-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.ipo-stat-icon-wrap {
+  margin-bottom: 6px;
+}
+
+.ipo-stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.ipo-stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ipo-stat-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.ipo-stat-sub {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ===== FORM CARD ===== */
+.ipo-form-card {
+  padding: 28px;
+}
+
+.ipo-form-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ipo-form-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: #8b5cf6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.ipo-form-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ipo-form-header p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ===== FORM ROWS ===== */
+.ipo-form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ipo-form-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ipo-amount-field {
+  background: rgba(59, 130, 246, 0.06) !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 700 !important;
+  color: var(--accent-blue) !important;
+}
+
+/* ===== ALLOTMENT SECTION ===== */
+.ipo-allotment-section {
+  margin-top: 4px;
+}
+
+.ipo-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ipo-section-divider span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding: 4px 10px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+}
+
+.ipo-section-divider::before,
+.ipo-section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+/* ===== CALC PREVIEW ===== */
+.ipo-calc-preview {
+  display: flex;
+  gap: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.ipo-calc-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  border-right: 1px solid var(--border-color);
+  gap: 4px;
+}
+
+.ipo-calc-item:last-child { border-right: none; }
+
+.ipo-calc-item span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.ipo-calc-item strong {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* ===== FORM ACTIONS ===== */
+.ipo-form-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+/* ===== FILTER BAR ===== */
+.ipo-filter-bar {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ===== TABLE ===== */
+.ipo-table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ipo-company-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ipo-company-name {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.ipo-symbol {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.mono-val {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* ===== STATUS BADGES ===== */
+.ipo-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-green  { background: var(--profit-light);               color: var(--profit-color);  border: 1px solid rgba(16,185,129,0.25); }
+.status-red    { background: var(--loss-light);                  color: var(--loss-color);    border: 1px solid rgba(239,68,68,0.25); }
+.status-amber  { background: rgba(245,158,11,0.1);              color: #f59e0b;              border: 1px solid rgba(245,158,11,0.25); }
+.status-blue   { background: rgba(59,130,246,0.1);              color: #3b82f6;              border: 1px solid rgba(59,130,246,0.25); }
+
+/* ===== GAIN CELL ===== */
+.ipo-gain-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ipo-gain-pct {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.ipo-gain-pct.profit { background: var(--profit-light); color: var(--profit-color); }
+.ipo-gain-pct.loss   { background: var(--loss-light);   color: var(--loss-color);   }
+
+.ipo-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ===== ROW ACTIONS ===== */
+.ipo-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ipo-edit-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  transition: var(--transition);
+}
+
+.ipo-edit-btn:hover {
+  background: rgba(59,130,246,0.08);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* ===== CATEGORY TAGS ===== */
+.tag.ipo-cat-mainboard  { background: rgba(59,130,246,0.1);  color:#3b82f6;  border-color:rgba(59,130,246,0.2); }
+.tag.ipo-cat-sme        { background: rgba(139,92,246,0.1);  color:#8b5cf6;  border-color:rgba(139,92,246,0.2); }
+.tag.ipo-cat-rights-issue{ background:rgba(245,158,11,0.1);  color:#f59e0b;  border-color:rgba(245,158,11,0.2); }
+.tag.ipo-cat-ofs        { background: rgba(6,182,212,0.1);   color:#06b6d4;  border-color:rgba(6,182,212,0.2); }
+.tag.ipo-cat-ncd        { background: rgba(16,185,129,0.1);  color:#10b981;  border-color:rgba(16,185,129,0.2); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1280px) {
+  .ipo-stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .ipo-form-row-4 { grid-template-columns: repeat(2, 1fr); }
+  .ipo-form-row-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .ipo-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .ipo-form-row-4, .ipo-form-row-3 { grid-template-columns: 1fr; }
+  .ipo-form-card  { padding: 18px; }
+  .ipo-calc-preview { flex-wrap: wrap; }
+  .ipo-calc-item { min-width: 50%; border-bottom: 1px solid var(--border-color); }
+
+  /* Hide some columns on mobile */
+  thead th:nth-child(8), thead th:nth-child(9), thead th:nth-child(10),
+  tbody td:nth-child(8), tbody td:nth-child(9), tbody td:nth-child(10) { display: none; }
+}
+
+@media (max-width: 480px) {
+  .ipo-stats-grid { grid-template-columns: 1fr 1fr; }
+}
