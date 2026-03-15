@@ -1,0 +1,23 @@
+{
+  "files": {
+    "main.css": "/trading-dashboard/static/css/main.6ce7e708.css",
+    "main.js": "/trading-dashboard/static/js/main.c92d91fa.js",
+    "static/js/762.e4433c64.chunk.js": "/trading-dashboard/static/js/762.e4433c64.chunk.js",
+    "static/js/557.ce330859.chunk.js": "/trading-dashboard/static/js/557.ce330859.chunk.js",
+    "static/js/239.beefc0d6.chunk.js": "/trading-dashboard/static/js/239.beefc0d6.chunk.js",
+    "static/js/213.5080eec1.chunk.js": "/trading-dashboard/static/js/213.5080eec1.chunk.js",
+    "static/js/732.a729d92a.chunk.js": "/trading-dashboard/static/js/732.a729d92a.chunk.js",
+    "index.html": "/trading-dashboard/index.html",
+    "main.6ce7e708.css.map": "/trading-dashboard/static/css/main.6ce7e708.css.map",
+    "main.c92d91fa.js.map": "/trading-dashboard/static/js/main.c92d91fa.js.map",
+    "762.e4433c64.chunk.js.map": "/trading-dashboard/static/js/762.e4433c64.chunk.js.map",
+    "557.ce330859.chunk.js.map": "/trading-dashboard/static/js/557.ce330859.chunk.js.map",
+    "239.beefc0d6.chunk.js.map": "/trading-dashboard/static/js/239.beefc0d6.chunk.js.map",
+    "213.5080eec1.chunk.js.map": "/trading-dashboard/static/js/213.5080eec1.chunk.js.map",
+    "732.a729d92a.chunk.js.map": "/trading-dashboard/static/js/732.a729d92a.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.6ce7e708.css",
+    "static/js/main.c92d91fa.js"
+  ]
+}
